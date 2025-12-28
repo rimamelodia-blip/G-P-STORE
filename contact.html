@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="logo.jpg">
+<title>Contact | G&P Boutique</title>
+
+<style>
+/* ========== RESET ========== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', Arial, sans-serif;
+}
+
+body{
+  background:#fafafa;
+  color:#333;
+}
+
+/* ========== NAVBAR ========== */
+.navbar{
+  position:sticky;
+  top:0;
+  background:#fff;
+  border-bottom:1px solid #eee;
+  z-index:999;
+}
+
+.nav-container{
+  max-width:1200px;
+  margin:auto;
+  padding:14px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo{
+  font-size:18px;
+  font-weight:700;
+}
+
+.logo span{
+  color:#d1005c;
+}
+
+/* MENU */
+.menu{
+  display:flex;
+  gap:24px;
+}
+
+.menu a{
+  text-decoration:none;
+  color:#666;
+  font-weight:500;
+}
+
+.menu a.active{
+  color:#d1005c;
+  font-weight:600;
+}
+
+/* HAMBURGER */
+.menu-toggle{
+  display:none;
+  font-size:26px;
+  cursor:pointer;
+}
+
+/* ========== CONTACT ========== */
+.contact{
+  max-width:1200px;
+  margin:auto;
+  padding:70px 20px;
+}
+
+.contact-header{
+  text-align:center;
+  margin-bottom:60px;
+}
+
+.contact-header h1{
+  font-size:36px;
+  margin-bottom:12px;
+}
+
+.contact-header p{
+  max-width:600px;
+  margin:auto;
+  color:#666;
+}
+
+/* GRID */
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+}
+
+/* INFO */
+.contact-info{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.info-card{
+  background:#fff;
+  padding:24px;
+  border-radius:16px;
+  box-shadow:0 15px 35px rgba(0,0,0,.08);
+}
+
+.info-card h3{
+  margin-bottom:12px;
+}
+
+.info-item{
+  margin-bottom:8px;
+  color:#555;
+}
+
+/* FORM */
+.contact-form{
+  background:#fff;
+  padding:40px;
+  border-radius:20px;
+  box-shadow:0 25px 50px rgba(0,0,0,.1);
+}
+
+.contact-form h3{
+  margin-bottom:20px;
+}
+
+.contact-form input,
+.contact-form textarea{
+  width:100%;
+  padding:14px 16px;
+  margin-bottom:18px;
+  border:1px solid #ddd;
+  border-radius:10px;
+  font-size:14px;
+}
+
+.contact-form textarea{
+  resize:none;
+  height:120px;
+}
+
+.contact-form button{
+  width:100%;
+  padding:16px;
+  background:#000;
+  color:#fff;
+  border:none;
+  border-radius:40px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.contact-form button:hover{
+  background:#d1005c;
+}
+
+/* MAP */
+.map{
+  margin-top:60px;
+  text-align:center;
+}
+
+.map iframe{
+  width:100%;
+  height:360px;
+  border:0;
+  border-radius:20px;
+  box-shadow:0 20px 40px rgba(0,0,0,.15);
+  margin-bottom:20px;
+}
+
+.map a{
+  display:inline-block;
+  padding:14px 22px;
+  background:#000;
+  color:#fff;
+  border-radius:30px;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:600;
+  transition:.3s;
+}
+
+.map a:hover{
+  background:#d1005c;
+}
+
+/* FLOAT HOME */
+.floating-home{
+  position:fixed;
+  right:22px;
+  bottom:22px;
+  background:#000;
+  color:#fff;
+  padding:14px 18px;
+  border-radius:40px;
+  text-decoration:none;
+  font-size:14px;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+
+.floating-home:hover{
+  background:#d1005c;
+}
+
+/* ========== RESPONSIVE ========== */
+@media(max-width:768px){
+
+  .menu-toggle{
+    display:block;
+  }
+
+  .menu{
+    position:absolute;
+    top:64px;
+    left:0;
+    width:100%;
+    background:#fff;
+    flex-direction:column;
+    align-items:center;
+    gap:20px;
+    padding:20px 0;
+    display:none;
+    box-shadow:0 15px 30px rgba(0,0,0,.12);
+  }
+
+  .menu.active{
+    display:flex;
+  }
+
+  .contact-grid{
+    grid-template-columns:1fr;
+  }
+
+  .contact-header h1{
+    font-size:28px;
+  }
+
+  .contact-form{
+    padding:30px 20px;
+  }
+
+  .map iframe{
+    height:280px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="logo"><span>G&P</span> Boutique</div>
+
+    <div class="menu-toggle" id="menuToggle">☰</div>
+
+    <div class="menu" id="menu">
+      <a href="index.html">Home</a>
+      <a href="women.html">Women</a>
+      <a href="men.html">Men</a>
+      <a href="boutique.html">Boutique</a>
+      <a href="contact.html" class="active">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- CONTACT -->
+<section class="contact">
+
+  <div class="contact-header">
+    <h1>Hubungi Kami</h1>
+    <p>Kami siap membantu pertanyaan dan kebutuhan Anda seputar koleksi G&P Boutique.</p>
+  </div>
+
+  <div class="contact-grid">
+
+    <div class="contact-info">
+      <div class="info-card">
+        <h3>Kontak Boutique</h3>
+        <div class="info-item">📍 Kebayoran Lama, Jakarta Selatan</div>
+        <div class="info-item">📞 +62 878 5717 1166</div>
+        <div class="info-item">✉️ fatulloh0712@gmail.com</div>
+      </div>
+
+      <div class="info-card">
+        <h3>Jam Operasional</h3>
+        <div class="info-item">Senin – Jumat: 10.00 – 20.00</div>
+        <div class="info-item">Sabtu – Minggu: 10.00 – 18.00</div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <h3>Kirim Pesan</h3>
+      <input type="text" id="name" placeholder="Nama Lengkap">
+      <input type="email" id="email" placeholder="Email">
+      <textarea id="message" placeholder="Pesan Anda"></textarea>
+      <button onclick="sendWA()">Kirim via WhatsApp</button>
+    </div>
+
+  </div>
+
+  <div class="map">
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d416.9024092990967!2d106.78662318094756!3d-6.228554355609742!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f1127b9393c9%3A0x46f13b9d2421bb48!2sSapporo%20Spray%20Kebayoran%20Lama!5e0!3m2!1sid!2sid"
+      loading="lazy">
+    </iframe>
+
+    <a href="https://www.google.com/maps?q=-6.228554355609742,106.78662318094756" target="_blank">
+      📍 Buka di Google Maps
+    </a>
+  </div>
+
+</section>
+
+<a href="index.html" class="floating-home">🏠 Home</a>
+
+<script>
+/* NAVBAR MOBILE */
+const toggle = document.getElementById("menuToggle");
+const menu = document.getElementById("menu");
+
+toggle.addEventListener("click", ()=>{
+  menu.classList.toggle("active");
+});
+
+/* SEND WHATSAPP */
+function sendWA(){
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const message = document.getElementById("message").value;
+
+  if(!name || !email || !message){
+    alert("Lengkapi semua data terlebih dahulu");
+    return;
+  }
+
+  const text = `Halo Admin G&P Boutique 🌸
+
+Nama: ${name}
+Email: ${email}
+
+Pesan:
+${message}
+
+Terima kasih 🙏`;
+
+  window.open(
+    "https://wa.me/6287857171166?text=" + encodeURIComponent(text),
+    "_blank"
+  );
+}
+</script>
+
+</body>
+</html>

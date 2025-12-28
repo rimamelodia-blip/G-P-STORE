@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="logo.jpg">
+<title>cool men's jacket | G&P Boutique</title>
+
+<style>
+/* ===== RESET ===== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', Arial, sans-serif;
+}
+
+body{
+  background:#0f0f0f;
+  color:#fff;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  background:#1a1a1a;
+  z-index:1000;
+}
+
+.nav-container{
+  max-width:1200px;
+  margin:auto;
+  padding:14px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:700;
+}
+
+.logo img{width:36px;}
+
+.back{
+  color:#d1005c;
+  text-decoration:none;
+  font-weight:600;
+}
+
+/* ===== DETAIL ===== */
+.detail{
+  max-width:1200px;
+  margin:120px auto 80px;
+  padding:0 20px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+}
+
+/* IMAGE */
+.detail img{
+  width:100%;
+  height:520px;
+  object-fit:cover;
+  border-radius:24px;
+}
+
+/* INFO */
+.detail-info h1{
+  font-size:36px;
+  margin-bottom:10px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+.price{
+  color:#d1005c;
+  font-size:24px;
+  font-weight:700;
+  margin-bottom:20px;
+}
+
+.desc{
+  color:#ccc;
+  line-height:1.8;
+  margin-bottom:35px;
+}
+
+/* OPTION */
+.option{
+  margin-bottom:22px;
+}
+
+.option label{
+  display:block;
+  margin-bottom:8px;
+  font-weight:600;
+}
+
+.option select{
+  width:100%;
+  padding:14px;
+  border-radius:14px;
+  border:none;
+  outline:none;
+  font-weight:600;
+}
+
+/* ===== BUTTON ===== */
+.order{
+  display:block;
+  text-align:center;
+  padding:16px;
+  border-radius:40px;
+  background:#444;
+  color:#999;
+  text-decoration:none;
+  font-weight:700;
+  letter-spacing:1px;
+  cursor:not-allowed;
+  transition:.3s;
+}
+
+.order.active{
+  background:linear-gradient(135deg, #d1005c, #8b003c);
+  color:#fff;
+  cursor:pointer;
+}
+
+.order.active:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 30px rgba(209,0,92,.4);
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .detail{
+    grid-template-columns:1fr;
+  }
+
+  .detail img{
+    height:420px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="logo">
+      <img src="logo.jpg">
+      <span>G&P</span>
+    </div>
+    <a href="men.html" class="back">← Back</a>
+  </div>
+</nav>
+
+<!-- DETAIL -->
+<section class="detail">
+
+  <!-- IMAGE -->
+  <img src="cowo7.jpg" alt="Modern Clothes">
+
+  <!-- INFO -->
+  <div class="detail-info">
+
+    <h1 id="productName">cool men's jacket</h1>
+    <div class="price" id="productPrice">Rp 480.000</div>
+
+    <p class="desc">
+      Sweatshirt pria warna beige dengan kombinasi detail motif print di bagian lengan yang modern dan edgy. 
+      Model nyaman dengan kesan kasual maskulin, cocok untuk gaya streetwear harian yang stylish.
+      Tersedia di G&P Boutique Store.
+    </p>
+
+    <div class="option">
+      <label>Ukuran</label>
+      <select id="size">
+        <option value="">Pilih Ukuran</option>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+      </select>
+    </div>
+
+    <div class="option">
+      <label>Warna</label>
+      <select id="color">
+        <option value="">Pilih Warna</option>
+        <option value="Hitam">Hitam</option>
+        <option value="Abu-abu">Abu-abu</option>
+        <option value="Coklat">Coklat</option>
+      </select>
+    </div>
+
+    <a href="javascript:void(0)" class="order" id="orderBtn">
+      Pesan via WhatsApp
+    </a>
+
+  </div>
+
+</section>
+
+<script>
+const sizeSelect  = document.getElementById("size");
+const colorSelect = document.getElementById("color");
+const orderBtn    = document.getElementById("orderBtn");
+
+function checkOption(){
+  if(sizeSelect.value && colorSelect.value){
+    orderBtn.classList.add("active");
+  }else{
+    orderBtn.classList.remove("active");
+  }
+}
+
+sizeSelect.addEventListener("change", checkOption);
+colorSelect.addEventListener("change", checkOption);
+
+orderBtn.addEventListener("click", function(){
+  if(!orderBtn.classList.contains("active")) return;
+
+  const product = document.getElementById("productName").innerText;
+  const price   = document.getElementById("productPrice").innerText;
+  const size    = sizeSelect.value;
+  const color   = colorSelect.value;
+
+  const message = 
+`Halo Admin G&P Boutique 👋
+Saya ingin memesan:
+
+📌 Produk : ${product}
+💰 Harga  : ${price}
+📏 Ukuran : ${size}
+🎨 Warna  : ${color}
+
+Mohon info ketersediaan & proses selanjutnya. Terima kasih 🙏`;
+
+  const phone = "6287857171166";
+  const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+  window.open(url, "_blank");
+});
+</script>
+
+</body>
+</html>
